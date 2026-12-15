@@ -2,16 +2,16 @@
 
 # Muhammed Emin Çelik
 
-### AI / LLM Sistemleri Mühendisi
+### LLM Sistemleri & GPU Runtime Mühendisi
 
-**LLM Runtime · Agent & RAG · On-Prem Inference · Robotik & CV · Gerçek Zamanlı AI**
+**LLM Runtime · CUDA / Triton · Rust & C++ Sistemleri · Inference & Fine-Tuning · Agent & Robotik**
 
 <p>
   <a href="./README.md"><img src="https://img.shields.io/badge/EN-English-1f6feb?style=for-the-badge" alt="English"></a>
   <a href="./README_TR.md"><img src="https://img.shields.io/badge/TR-T%C3%BCrk%C3%A7e-e30a17?style=for-the-badge" alt="Türkçe"></a>
 </p>
 
-<i>Runtime kısıtlarından gerçek dünya etkileşimine uzanan, ölçülebilir ve güvenilir AI sistemleri geliştiriyorum.</i>
+<i>Kernel kısıtlarından gerçek dünya etkileşimine uzanan, ölçülebilir ve donanım farkındalıklı AI ve sistem yazılımları geliştiriyorum.</i>
 
 </div>
 
@@ -19,40 +19,44 @@
 
 ## `$ whoami`
 
-Üretim odaklı LLM sistemleri, agent iş akışları, yerel inference, bilgisayarlı görü ve robotik üzerinde çalışan bir Bilgisayar Mühendisliği öğrencisiyim. Ana ilgi alanım, etkileyici bir model demosuyla insanların gerçekten güvenebileceği bir yazılım arasındaki mühendislik katmanı.
+LLM runtime mühendisliği, GPU bellek ve kernel optimizasyonu, yerel inference ve düşük seviyeli sistem yazılımları (Rust, C++/CUDA, Triton, Python, Go) üzerine çalışan bir Bilgisayar Mühendisliği öğrencisiyim.
 
-Retrieval kalitesi, gecikme, değerlendirme, hata biçimleri, GPU kısıtları, model serving ve sürdürülebilirlik üzerine çalışıyorum. Özellikle dil modellerinin bağlam getirdiği, araç kullandığı, kaynaklara dayalı karar verdiği ve insanlarla ya da fiziksel dünyayla etkileştiği sistemlerle ilgileniyorum.
+Çalışmalarımın merkezi, etkileyici bir model demosu ile sıkı donanım bütçeleri (4 GB VRAM hedefleri dahil), gerçek eşzamanlılık ve tekrarlanabilir benchmark’lar altında ayakta kalan yazılım arasındaki mühendislik katmanı.
 
-## 🧠 Sistem Odağı
+## Açık Kaynak Katkıları
 
-### LLM runtime & on-prem inference
+### Merge Edilenler
+- **[unslothai/unsloth](https://github.com/unslothai/unsloth):** DoRA dondurulmuş temel satır normlarını optimizer adımları boyunca önbellekleme ([#22465](https://github.com/unslothai/unsloth/pull/22465)); Studio’da tekrar oynatılan özetlerde gereksiz satır içi recall’ı atlama ([#22841](https://github.com/unslothai/unsloth/pull/22841)).
 
-Yerel ve bulut modelleri, gizlilik odaklı dağıtım, model serving ve donanım farkındalıklı optimizasyonlarla çalışıyorum. **ARGUS**, sistem çalışmalarımın merkezinde: KV cache davranışı, GPU bellek baskısı, quantization, paging ve gerçek inference kısıtlarını araştıran bir LLM runtime mühendisliği projesi. Çalışma; C++, CUDA ve Triton, runtime entegrasyonu ve tekrarlanabilir benchmark süreçlerini kapsıyor—tek bir sentetik sonucu üretim iddiası gibi sunmadan.
+### Aktif Upstream PR ve Hata Raporları (İncelemede)
+| Proje | Odak | Bağlantılar |
+|---|---|---|
+| **[unslothai/unsloth](https://github.com/unslothai/unsloth)** & **[unsloth-zoo](https://github.com/unslothai/unsloth-zoo)** | FP8 LoRA in-place epilogue, vektörleştirilmiş NVFP4 I/O, MoE Triton routing ve SM86 grouped-MM kalibrasyonu, GRPO sync korumaları, DoRA/Muon ve Studio `gpu_arbiter` düzeltmeleri | [#22466](https://github.com/unslothai/unsloth/pull/22466) · [#22467](https://github.com/unslothai/unsloth/pull/22467) · [#22837](https://github.com/unslothai/unsloth/pull/22837) · [#22840](https://github.com/unslothai/unsloth/pull/22840) · [#23339](https://github.com/unslothai/unsloth/pull/23339)–[#23341](https://github.com/unslothai/unsloth/pull/23341) · [#3523](https://github.com/unslothai/unsloth-zoo/pull/3523)–[#3527](https://github.com/unslothai/unsloth-zoo/pull/3527) |
+| **[huggingface/candle](https://github.com/huggingface/candle)** | Non-contiguous `QMatMul`, cuBLAS padded leading-dimension GEMM, zero-sized CUDA tensor yolları, Metal `QMetalStorage` hata raporu | [#4227](https://github.com/huggingface/candle/pull/4227) · [#4228](https://github.com/huggingface/candle/pull/4228) · [#4229](https://github.com/huggingface/candle/pull/4229) · [#4230](https://github.com/huggingface/candle/issues/4230) |
+| **[vllm-project/vllm](https://github.com/vllm-project/vllm)** | Mamba CPU `NULL_BLOCK_ID` no-op zorunluluğu, NVFP4 KV-cache layout, SWA blok geri kazanımı, PP hibrit KV-cache sıkıştırma | [#72771](https://github.com/vllm-project/vllm/pull/72771)–[#72774](https://github.com/vllm-project/vllm/pull/72774) · [#72789](https://github.com/vllm-project/vllm/pull/72789) |
+| **[NVIDIA/cuda-rust](https://github.com/NVIDIA/cuda-rust)** | Capture-safe stream-ordered bellek bırakma, primary-context stream pool yaşam döngüsü, `cuda-oxide` MIR lowering (`memset`, `black_box`, `bool` transmute) | [#1943](https://github.com/NVIDIA/cuda-rust/pull/1943) · [#1945](https://github.com/NVIDIA/cuda-rust/pull/1945) · [#1947](https://github.com/NVIDIA/cuda-rust/pull/1947)–[#1949](https://github.com/NVIDIA/cuda-rust/pull/1949) |
+| **[NVIDIA/open-gpu-kernel-modules](https://github.com/NVIDIA/open-gpu-kernel-modules)** | Erişilemeyen GPU durumunda ISR bottom half içinde donanım erişimi olmadan RM GPU kilidini bırakma | [#1647](https://github.com/NVIDIA/open-gpu-kernel-modules/pull/1647) |
+| **[triton-lang/triton](https://github.com/triton-lang/triton)** | Membar bariyerlerini tüketicilere yaklaştırma; backend epilogue `scf.if` zamanlaması | [#13180](https://github.com/triton-lang/triton/pull/13180) · [#13181](https://github.com/triton-lang/triton/pull/13181) |
+| **[ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)** | Cihaz bazlı yerel Vulkan pinned host buffer’ları; async transfer queue yarışı hata raporu | [#33923](https://github.com/ggml-org/llama.cpp/pull/33923) · [#34002](https://github.com/ggml-org/llama.cpp/issues/34002) |
+| **[ollama/ollama](https://github.com/ollama/ollama)** | Scheduler kilit çekişmesi, embedding batching, VRAM toparlama ve hafif bellek tazeleme | [#20312](https://github.com/ollama/ollama/pull/20312)–[#20317](https://github.com/ollama/ollama/pull/20317) |
 
-### RAG, agent & uygulamalı AI
+## Seçili Projeler
 
-Grounding, bellek ve değerlendirmeyi merkeze alan retrieval hatları ve araç kullanan agent iş akışları tasarlıyorum. Hedef tek seferlik etkileyici bir cevap değil; doğru bağlamı getiren, doğru aracı seçen, hatadan dönebilen ve sonucu incelenebilen bir sistem.
+- **[ARGUS](https://github.com/Zwannfrederick/argus) — 4 GB VRAM MoE LLM runtime:** 4 GB GPU üzerinde 26B–35B MoE modelleri 23–52 tok/s hızında çalıştıran; yerel Rust control plane, `llama.cpp` için C++/CUDA `libargus` entegrasyonu, gömülü WebUI ve bağımlılıksız Python SDK içeren sistem.
+- **[DryOS](https://github.com/Zwannfrederick/DryOS) — `no_std` Rust x86_64 microkernel OS:** Ring-3 izole Linux v6.18 sürücü adaları, DRY Glass vektör kompozitörü ve boot edilebilir UEFI Live USB imajına sahip capability tabanlı masaüstü işletim sistemi.
+- **[OncoTwin](https://github.com/Zwannfrederick/oncotwin) — Conformal AML ilaç paneli seçimi:** Primer AML’de (Beat AML 2.0 & FIMM/Malani) bütçe kısıtlı *ex vivo* ilaç paneli seçimi ve hasta düzeyinde conformal kısa liste değerlendirmesi (yalnızca araştırma amaçlı).
+- **[RoboTeach](https://github.com/Mahmut-OZTURK/roboteach) — LLM kontrollü robotik:** LLM muhakemesini PyBullet simülasyonunda policy tabanlı robot kontrolüne bağlayan; simulation, planner, perception, skills ve evaluation modüllerini ayıran bitirme projesi.
+- **Uygulamalı AI & Ürün Sistemleri:** multi-tenant restoran sipariş asistanı (Özsüt, Taşocak, Simit Sarayı), GPU destekli gerçek zamanlı konuşma/lip-sync avatarına teknik mentörlük, çocuk okuma analizi hattı, görme engelli öğrenciler için basına yansıyan erişilebilirlik asistanı ve İHA YOLO görü hattı.
 
-### Robotik, görü & gerçek zamanlı etkileşim
+## Sistem Odağı
 
-Çalışmalarım YOLO eğitim pipeline’ları, simülasyon tabanlı robot kontrolü, konuşma analizi ve gerçek zamanlı avatarlara da uzanıyor. Yapay zekânın sohbet penceresinden çıkıp algı, planlama, zamanlama, görsel girdi veya insan etkileşimiyle uğraşmak zorunda kaldığı projeleri seviyorum.
+- **LLM runtime & GPU optimizasyonu:** KV cache davranışı, quantization (GGUF, FP8, NVFP4), paging, bellek baskısı, CUDA/Triton/Vulkan kernel doğruluğu ve kontrollü A/B/A benchmark’lar.
+- **İşletim sistemi & sistem programlama:** Rust (`std` ve `no_std`), C/C++, kilit yaşam döngüleri, sürücü/runtime sınırları ve açık hata-modu testleri.
+- **RAG, agent & uygulamalı AI:** kaynaklı retrieval, araç kullanan akışlar, değerlendirme suit’leri ve gerçek zamanlı ses/görü/robotik entegrasyonu.
 
-## 🚀 Seçili Çalışmalar
+## Mühendislik Akışı
 
-- **ARGUS — LLM runtime mühendisliği:** KV cache, GPU belleği, quantization, paging ve inference darboğazlarını C++/CUDA/Triton entegrasyonu ve tekrarlanabilir benchmark’larla araştıran sistem projesi.
-- **RoboTeach — LLM kontrollü robotik:** LLM muhakemesini PyBullet simülasyon ortamındaki policy tabanlı robot kontrolüne bağlayan açık kaynak bitirme projesi. Python tabanlı sistem; simulation, planner, perception, skills ve evaluation modüllerini ayırıyor; doğrulanmış stack’inde NumPy ve Groq bulunuyor.
-- **Multi-tenant Restoran AI Asistanı:** Özsüt, Taşocak ve Simit Sarayı gibi restoran markaları için, merkez LangChain tarzı agent/node mimarisi ve işletmeye özel tool’larla doğal dilden müşteri siparişi alan AI servis asistanı.
-- **Gerçek Zamanlı AI Avatar:** konuşma, ses, lip-sync ve GPU destekli gerçek zamanlı avatar sunumunu daha insansı servis etkileşimleri için birleştiren sisteme teknik mentörlük.
-- **Okuma Analizi:** çocukların okuma sesini referans konuşmayla karşılaştırarak okuma farklılıklarını ve performansını analiz eden araştırma odaklı sistem.
-- **Erişilebilirlik Asistanı:** görme engelli üniversite kullanıcıları için gerçek dünya ihtiyacına yönelik geliştirilen ve basına yansıyan erişilebilirlik projesi.
-- **İHA / YOLO Pipeline:** insansız hava aracı senaryosu için veri seti hazırlama, YOLO eğitimi ve değerlendirmeyi kapsayan bilgisayarlı görü iş akışı.
-- **AI Ürün Sistemleri:** doküman ve sunum üretimi ile fikir, senaryo, kapak ve teleprompter süreçlerini destekleyen AI tabanlı içerik iş akışları.
-
-## ⚙️ AI-Native Geliştirme
-
-Agentic coding yaygınlaşmadan önce yazılımı geleneksel biçimde yazıyordum. Bugün coding agent’ları implementasyon, refactoring, test, debugging ve araştırmada yoğun kullanırken mimariyi, sistem tasarımını, değerlendirmeyi ve teknik kararları kendim yönetiyorum.
-
-Bu yaklaşım **agent-assisted engineering** ve **agent-orchestrated development**: agent’lar uygulamayı hızlandırırken sistem sınırları, entegrasyon riskleri, benchmark’lar ve nihai karar benim sorumluluğumda kalıyor. AI-native geliştirme, sistemi anlamanın yerine geçmez; bir mühendislik çarpanıdır.
+Coding agent’ları implementasyon, refactoring, test yazımı ve keşifte yoğun kullanırken mimariyi, değişmezleri, ölçüm disiplinini ve upstream inceleme standartlarını kendim yönetiyorum. Her yama gerçek donanımda regresyon testleri, uygun yerlerde sanitizer çıktıları ve test edilmeyen hedeflerin açık bildirimiyle doğrulanır.
 
 <div align="center">
 
@@ -60,22 +64,19 @@ Bu yaklaşım **agent-assisted engineering** ve **agent-orchestrated development
 
 </div>
 
-## 🛠 Temel Stack
+## Temel Stack
 
-| Alan | Seçili araçlar |
+| Alan | Araçlar |
 |---|---|
-| **Ana diller** | Python · JavaScript · SQL |
-| **Sistem / AI** | C · C++ · CUDA · Triton · PyTorch · Transformers · vLLM |
-| **Agent / Backend** | LangGraph · FastAPI · PostgreSQL · Redis |
-| **Görü / Robotik** | OpenCV · YOLO · PyBullet |
-| **Ürün / Dağıtım** | React · Dart / Flutter · Docker · Linux |
-| **Ek deneyim** | Java · Ruby on Rails · C# / .NET · Rust |
-
-Runtime mühendisliği için C++, CUDA ve Triton tarafında derinleşmeye devam ediyorum. Go mevcut stack’imin bir parçası değil; doğru sistem problemi gerektirdiğinde öğrenmeye açığım.
+| **Sistem & GPU** | Rust (`std` / `no_std`) · C · C++ · CUDA · Triton · Vulkan |
+| **AI & Inference** | Python · PyTorch · vLLM · llama.cpp · Candle · Unsloth · Transformers |
+| **Backend & Agent** | Go · LangGraph · FastAPI · PostgreSQL · Redis · SQL |
+| **Görü & Robotik** | OpenCV · YOLO · PyBullet |
+| **Ürün & Altyapı** | TypeScript / JavaScript · React · Flutter · Docker · Linux |
 
 <div align="center">
 
-## 🌍 Diller
+## Diller
 
 <p>
   <img src="https://img.shields.io/badge/T%C3%BCrk%C3%A7e-Ana_Dil-e30a17?style=for-the-badge" alt="Türkçe — Ana dil">
@@ -87,6 +88,6 @@ Runtime mühendisliği için C++, CUDA ve Triton tarafında derinleşmeye devam 
   <img src="https://img.shields.io/badge/Deutsch-Familiar-555555?style=flat-square" alt="Almanca — Aşinalık">
 </p>
 
-<sub>Merak varsayılan ayarım. Problem gerektirdiğinde yeni bir dil veya teknoloji öğrenmekten çekinmem.</sub>
+<sub>Merak varsayılan ayarım. Sistem problemi gerektirdiğinde yeni bir dil veya stack öğrenmekten çekinmem.</sub>
 
 </div>

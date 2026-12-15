@@ -2,16 +2,16 @@
 
 # Muhammed Emin Çelik
 
-### AI / LLM Systems Engineer
+### LLM Systems & GPU Runtime Engineer
 
-**LLM Runtime · Agents & RAG · On-Prem Inference · Robotics & CV · Real-Time AI**
+**LLM Runtime · CUDA / Triton · Rust & C++ Systems · Inference & Fine-Tuning · Agents & Robotics**
 
 <p>
   <a href="./README.md"><img src="https://img.shields.io/badge/EN-English-1f6feb?style=for-the-badge" alt="English"></a>
   <a href="./README_TR.md"><img src="https://img.shields.io/badge/TR-T%C3%BCrk%C3%A7e-e30a17?style=for-the-badge" alt="Türkçe"></a>
 </p>
 
-<i>Building measurable, reliable AI systems from runtime constraints to real-world interaction.</i>
+<i>Building measurable, hardware-aware AI and systems software from kernel constraints to real-world interaction.</i>
 
 </div>
 
@@ -19,40 +19,44 @@
 
 ## `$ whoami`
 
-I am a Computer Engineering student focused on production-oriented LLM systems, agentic workflows, local inference, computer vision and robotics. My main interest is the engineering layer between a convincing model demo and software people can actually depend on.
+Computer Engineering student focused on LLM runtime engineering, GPU memory and kernel optimization, local inference, and low-level systems software in Rust, C++/CUDA, Triton, Python, and Go.
 
-I work across retrieval quality, latency, evaluation, failure modes, GPU constraints, model serving and maintainability. I am especially interested in systems where language models must retrieve context, use tools, make grounded decisions and interact with users or the physical world.
+Most of my work sits in the engineering layer between a model demo and software that holds up under tight hardware budgets (including 4 GB VRAM targets), real concurrency, and reproducible benchmarks.
 
-## 🧠 Systems Focus
+## Open-Source Contributions
 
-### LLM runtime & on-prem inference
+### Merged
+- **[unslothai/unsloth](https://github.com/unslothai/unsloth):** cached frozen DoRA base row norms across optimizer steps ([#22465](https://github.com/unslothai/unsloth/pull/22465)); skipped redundant inline recall on replayed summaries in Studio ([#22841](https://github.com/unslothai/unsloth/pull/22841)).
 
-I work with local and hosted models, privacy-conscious deployment, model serving and hardware-aware optimization. **ARGUS** is the center of my systems work: an LLM runtime engineering project exploring KV-cache behavior, GPU memory pressure, quantization, paging and practical inference constraints. The work spans C++, CUDA and Triton, runtime integration and reproducible benchmarking—without treating a single synthetic result as a production claim.
+### Active Upstream PRs & Reports (In Review)
+| Project | Focus | Links |
+|---|---|---|
+| **[unslothai/unsloth](https://github.com/unslothai/unsloth)** & **[unsloth-zoo](https://github.com/unslothai/unsloth-zoo)** | FP8 LoRA in-place epilogue, vectorized NVFP4 I/O, MoE Triton routing & SM86 grouped-MM calibration, GRPO sync guards, DoRA/Muon & Studio `gpu_arbiter` fixes | [#22466](https://github.com/unslothai/unsloth/pull/22466) · [#22467](https://github.com/unslothai/unsloth/pull/22467) · [#22837](https://github.com/unslothai/unsloth/pull/22837) · [#22840](https://github.com/unslothai/unsloth/pull/22840) · [#23339](https://github.com/unslothai/unsloth/pull/23339)–[#23341](https://github.com/unslothai/unsloth/pull/23341) · [#3523](https://github.com/unslothai/unsloth-zoo/pull/3523)–[#3527](https://github.com/unslothai/unsloth-zoo/pull/3527) |
+| **[huggingface/candle](https://github.com/huggingface/candle)** | Quantized non-contiguous `QMatMul`, cuBLAS padded leading-dimension GEMM, zero-sized CUDA workloads, Metal `QMetalStorage` bug report | [#4227](https://github.com/huggingface/candle/pull/4227) · [#4228](https://github.com/huggingface/candle/pull/4228) · [#4229](https://github.com/huggingface/candle/pull/4229) · [#4230](https://github.com/huggingface/candle/issues/4230) |
+| **[vllm-project/vllm](https://github.com/vllm-project/vllm)** | Mamba CPU `NULL_BLOCK_ID` no-op enforcement, NVFP4 KV-cache layout, SWA block reclamation, PP hybrid KV-cache compaction | [#72771](https://github.com/vllm-project/vllm/pull/72771)–[#72774](https://github.com/vllm-project/vllm/pull/72774) · [#72789](https://github.com/vllm-project/vllm/pull/72789) |
+| **[NVIDIA/cuda-rust](https://github.com/NVIDIA/cuda-rust)** | Capture-safe stream-ordered allocation retirement, primary-context stream pool lifetime, `cuda-oxide` MIR lowering (`memset`, `black_box`, `bool` transmute) | [#1943](https://github.com/NVIDIA/cuda-rust/pull/1943) · [#1945](https://github.com/NVIDIA/cuda-rust/pull/1945) · [#1947](https://github.com/NVIDIA/cuda-rust/pull/1947)–[#1949](https://github.com/NVIDIA/cuda-rust/pull/1949) |
+| **[NVIDIA/open-gpu-kernel-modules](https://github.com/NVIDIA/open-gpu-kernel-modules)** | Releasing RM GPU lock in ISR bottom half without HW access when GPU is inaccessible | [#1647](https://github.com/NVIDIA/open-gpu-kernel-modules/pull/1647) |
+| **[triton-lang/triton](https://github.com/triton-lang/triton)** | Membar barrier deferral closer to consumers; backend epilogue `scf.if` scheduling | [#13180](https://github.com/triton-lang/triton/pull/13180) · [#13181](https://github.com/triton-lang/triton/pull/13181) |
+| **[ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)** | Per-device native Vulkan pinned host buffers; async transfer queue race report | [#33923](https://github.com/ggml-org/llama.cpp/pull/33923) · [#34002](https://github.com/ggml-org/llama.cpp/issues/34002) |
+| **[ollama/ollama](https://github.com/ollama/ollama)** | Scheduler lock contention, plain-text embedding batching, VRAM recovery & discovery refresh | [#20312](https://github.com/ollama/ollama/pull/20312)–[#20317](https://github.com/ollama/ollama/pull/20317) |
 
-### RAG, agents & applied AI
+## Selected Projects
 
-I design retrieval pipelines and tool-using agent workflows with grounding, memory and evaluation in mind. The goal is not a one-off impressive response; it is a system that retrieves the right context, selects the right tool, recovers from failure and produces an inspectable result.
+- **[ARGUS](https://github.com/Zwannfrederick/argus) — 4 GB VRAM MoE LLM runtime:** runs 26B–35B MoE models at 23–52 tok/s on a 4 GB GPU, combining a native Rust control plane, C++/CUDA `libargus` integration for `llama.cpp`, an embedded WebUI, and a zero-dependency Python SDK.
+- **[DryOS](https://github.com/Zwannfrederick/DryOS) — `no_std` Rust x86_64 microkernel OS:** capability-based desktop microkernel with Ring-3 isolated Linux v6.18 driver islands, a DRY Glass vector compositor, and a bootable UEFI Live USB image.
+- **[OncoTwin](https://github.com/Zwannfrederick/oncotwin) — Conformal AML drug panel selection:** empirical evaluation of budget-constrained *ex vivo* drug panel selection and patient-level conformal shortlists in primary AML (Beat AML 2.0 & FIMM/Malani; research use only).
+- **[RoboTeach](https://github.com/Mahmut-OZTURK/roboteach) — LLM-controlled robotics:** graduation project linking LLM reasoning with policy-based robot control in PyBullet, cleanly separating simulation, planner, perception, skills, and evaluation modules.
+- **Applied AI & Product Systems:** multi-tenant restaurant order assistant (Özsüt, Taşocak, Simit Sarayı), technical mentorship on a GPU-backed real-time speech/lip-sync avatar, children's reading-analysis pipeline, press-covered accessibility assistant for visually impaired students, and a UAV YOLO vision pipeline.
 
-### Robotics, vision & real-time interaction
+## Systems Focus
 
-My work also covers YOLO training pipelines, simulation-based robotic control, speech analysis and real-time avatars. I enjoy projects where AI leaves the chat window and must deal with perception, planning, timing, visual input or human interaction.
+- **LLM runtime & GPU optimization:** KV-cache behavior, quantization (GGUF, FP8, NVFP4), paging, memory pressure, CUDA/Triton/Vulkan kernel correctness, and controlled A/B/A benchmarking.
+- **OS & systems programming:** Rust (`std` and `no_std`), C/C++, lock lifetimes, driver/runtime boundaries, and explicit failure-mode testing.
+- **RAG, agents & applied AI:** grounded retrieval, tool-using workflows, evaluation harnesses, and real-time speech/vision/robotics integration.
 
-## 🚀 Selected Work
+## Engineering Workflow
 
-- **ARGUS — LLM runtime engineering:** investigating KV cache, GPU memory, quantization, paging and inference bottlenecks through C++/CUDA/Triton integration and reproducible benchmarks.
-- **RoboTeach — LLM-controlled robotics:** a public graduation project connecting LLM reasoning with policy-based robot control inside a PyBullet simulation environment. The Python system separates simulation, planner, perception, skills and evaluation modules, with NumPy and Groq in the verified stack.
-- **Multi-tenant Restaurant AI Assistant:** an AI service assistant for restaurant brands such as Özsüt, Taşocak and Simit Sarayı, using a central LangChain-style agent/node architecture and business-specific tools to take customer orders in natural language.
-- **Real-Time AI Avatar:** technical mentorship for a system combining speech, voice, lip-sync and GPU-backed real-time avatar delivery for more human-like service interactions.
-- **Reading Analysis:** a research-oriented system comparing children’s reading audio with reference speech to analyze reading differences and performance.
-- **Accessibility Assistant:** an accessibility-focused university assistant for visually impaired users, developed as a real-world project that received press coverage.
-- **UAV / YOLO Pipeline:** a computer-vision training workflow covering dataset preparation, YOLO training and evaluation for an unmanned aerial vehicle scenario.
-- **AI Product Systems:** document and presentation generation plus AI-assisted content workflows for ideation, scripts, thumbnails and teleprompter-style production.
-
-## ⚙️ AI-Native Development
-
-I used to write software manually before agentic coding became common. Today I use coding agents heavily for implementation, refactoring, testing, debugging and exploration, while keeping architecture, system design, evaluation and technical decisions human-directed.
-
-This is **agent-assisted engineering** and **agent-orchestrated development**: agents accelerate execution, while I remain responsible for system boundaries, integration risks, benchmarks and final judgment. AI-native development is not a replacement for understanding the system; it is an engineering multiplier.
+I use coding agents heavily for implementation, refactoring, test generation, and exploration, while keeping architecture, invariants, measurement discipline, and upstream review standards human-directed. Every patch is verified locally on real hardware with regression tests, sanitizers where applicable, and honest disclosure of untested targets.
 
 <div align="center">
 
@@ -60,22 +64,19 @@ This is **agent-assisted engineering** and **agent-orchestrated development**: a
 
 </div>
 
-## 🛠 Core Stack
+## Core Stack
 
-| Area | Selected tools |
+| Area | Tools |
 |---|---|
-| **Primary** | Python · JavaScript · SQL |
-| **Systems / AI** | C · C++ · CUDA · Triton · PyTorch · Transformers · vLLM |
-| **Agents / Backend** | LangGraph · FastAPI · PostgreSQL · Redis |
-| **Vision / Robotics** | OpenCV · YOLO · PyBullet |
-| **Product / Deployment** | React · Dart / Flutter · Docker · Linux |
-| **Additional experience** | Java · Ruby on Rails · C# / .NET · Rust |
-
-I am continuing to deepen my C++, CUDA and Triton work for runtime engineering. Go is not part of my current stack, but I am willing to learn it when the right systems problem calls for it.
+| **Systems & GPU** | Rust (`std` / `no_std`) · C · C++ · CUDA · Triton · Vulkan |
+| **AI & Inference** | Python · PyTorch · vLLM · llama.cpp · Candle · Unsloth · Transformers |
+| **Backend & Agents** | Go · LangGraph · FastAPI · PostgreSQL · Redis · SQL |
+| **Vision & Robotics** | OpenCV · YOLO · PyBullet |
+| **Product & Infra** | TypeScript / JavaScript · React · Flutter · Docker · Linux |
 
 <div align="center">
 
-## 🌍 Languages
+## Languages
 
 <p>
   <img src="https://img.shields.io/badge/English-Advanced-1f6feb?style=for-the-badge" alt="English — Advanced">
@@ -87,6 +88,6 @@ I am continuing to deepen my C++, CUDA and Triton work for runtime engineering. 
   <img src="https://img.shields.io/badge/Deutsch-Familiar-555555?style=flat-square" alt="German — Familiar">
 </p>
 
-<sub>Curious by default. Comfortable picking up a new language or stack when the environment calls for it.</sub>
+<sub>Curious by default. Comfortable picking up a new language or stack when the system problem calls for it.</sub>
 
 </div>
