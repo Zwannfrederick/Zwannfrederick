@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 220" width="960" height="220" role="img" aria-label="Muhammed Emin Celik - LLM Systems and GPU Runtime Engineer">
+  <defs>
+    <pattern id="dots" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.9" fill="#94A3B8" fill-opacity="0.45"/>
+    </pattern>
+    <style>
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+      .sans { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Base frame -->
+  <rect x="0.5" y="0.5" width="959" height="219" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="1" y="1" width="958" height="218" rx="11.5" fill="url(#dots)" fill-opacity="0.45"/>
+
+  <!-- Subtle top accent bar -->
+  <rect x="36" y="30" width="38" height="2.5" rx="1.25" fill="#0369A1"/>
+  <text x="84" y="35" class="mono" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="#475569">ZWANNFREDERICK // SYSTEMS &amp; GPU RUNTIME</text>
+
+  <!-- Subtle corner blueprint ticks -->
+  <path d="M12 22 V12 H22" fill="none" stroke="#94A3B8" stroke-width="1.2"/>
+  <path d="M12 198 V208 H22" fill="none" stroke="#94A3B8" stroke-width="1.2"/>
+  <path d="M948 22 V12 H938" fill="none" stroke="#94A3B8" stroke-width="1.2"/>
+  <path d="M948 198 V208 H938" fill="none" stroke="#94A3B8" stroke-width="1.2"/>
+
+  <!-- Name & title -->
+  <text x="36" y="92" class="sans" font-size="37" font-weight="700" letter-spacing="-0.6" fill="#0F172A">Muhammed Emin Çelik</text>
+  <text x="36" y="123" class="sans" font-size="16.5" font-weight="600" fill="#0369A1">LLM Systems &amp; GPU Runtime Engineer</text>
+  <text x="36" y="151" class="mono" font-size="12" fill="#334155">Rust (std / no_std) · C++ · CUDA · Triton · Vulkan · Python · Go</text>
+
+  <!-- Pipeline trace footer -->
+  <line x1="36" y1="173" x2="594" y2="173" stroke="#CBD5E1" stroke-width="1"/>
+  <circle cx="40" cy="190" r="3" fill="#047857"/>
+  <text x="51" y="193.5" class="mono" font-size="10.8" letter-spacing="0.4" fill="#475569">Build -&gt; Measure -&gt; Break -&gt; Fix -&gt; Benchmark -&gt; Ship</text>
+
+  <!-- Right telemetry card -->
+  <rect x="626" y="28" width="298" height="164" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <circle cx="647" cy="50" r="3.5" fill="#047857"/>
+  <text x="658" y="54" class="mono" font-size="10.2" font-weight="700" letter-spacing="1.2" fill="#475569">UPSTREAM SNAPSHOT</text>
+  <text x="904" y="54" class="mono" font-size="9.8" text-anchor="end" fill="#475569">2026-12</text>
+  <line x1="642" y1="66" x2="908" y2="66" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Telemetry rows -->
+  <text x="644" y="92" class="mono" font-size="11.2" fill="#475569">MERGED</text>
+  <text x="734" y="92" class="mono" font-size="12" font-weight="700" fill="#047857">08 PRs</text>
+  <text x="904" y="92" class="mono" font-size="11" text-anchor="end" fill="#475569">unsloth</text>
+
+  <text x="644" y="118" class="mono" font-size="11.2" fill="#475569">CREDITED</text>
+  <text x="734" y="118" class="mono" font-size="12" font-weight="700" fill="#0369A1">01 PR</text>
+  <text x="904" y="118" class="mono" font-size="11" text-anchor="end" fill="#475569">ollama#20883</text>
+
+  <text x="644" y="144" class="mono" font-size="11.2" fill="#475569">IN REVIEW</text>
+  <text x="734" y="144" class="mono" font-size="12" font-weight="700" fill="#0F172A">37 PRs</text>
+  <text x="904" y="144" class="mono" font-size="11" text-anchor="end" fill="#475569">9 repos</text>
+
+  <text x="644" y="170" class="mono" font-size="11.2" fill="#475569">FLAGSHIP</text>
+  <text x="734" y="170" class="mono" font-size="12" font-weight="700" fill="#0F172A">Zwaan</text>
+  <text x="904" y="170" class="mono" font-size="11" text-anchor="end" fill="#475569">SM86 · 4 GB</text>
+</svg>
