@@ -25,7 +25,7 @@ Most of my work sits in the engineering layer between a model demo and software 
 
 ## Open-Source Contributions
 
-### Merged (7)
+### Merged (8)
 - **[unslothai/unsloth](https://github.com/unslothai/unsloth):**
   - Cached frozen DoRA base row norms across optimizer steps ([#22465](https://github.com/unslothai/unsloth/pull/22465))
   - Skipped redundant inline recall on replayed summaries in Studio ([#22841](https://github.com/unslothai/unsloth/pull/22841))
@@ -34,17 +34,18 @@ Most of my work sits in the engineering layer between a model demo and software 
   - Guarded non-contiguous out buffers in NF4 `fast_gemv` and `dequantize_nf4` ([#23710](https://github.com/unslothai/unsloth/pull/23710))
   - Invalidated `int4_packed` metadata caches and guarded strided tensors ([#23711](https://github.com/unslothai/unsloth/pull/23711))
   - Handled non-contiguous inputs in SwiGLU and GEGLU kernels ([#23712](https://github.com/unslothai/unsloth/pull/23712))
+  - Detected ROCm in Muon via `_is_rocm_torch` instead of raw `torch.version.hip` ([#22840](https://github.com/unslothai/unsloth/pull/22840))
 
 ### Active Upstream PRs & Reports (In Review)
 | Project | Focus | Links |
 |---|---|---|
-| **[unslothai/unsloth](https://github.com/unslothai/unsloth)**, **[unsloth-zoo](https://github.com/unslothai/unsloth-zoo)** & **[notebooks](https://github.com/unslothai/notebooks)** | FP8 LoRA in-place epilogue, vectorized NVFP4 I/O, MoE Triton routing & SM86 grouped-MM calibration, GRPO sync guards, DoRA/Muon, Studio `gpu_arbiter` & unload fixes | [#22466](https://github.com/unslothai/unsloth/pull/22466) · [#22467](https://github.com/unslothai/unsloth/pull/22467) · [#22837](https://github.com/unslothai/unsloth/pull/22837) · [#22840](https://github.com/unslothai/unsloth/pull/22840) · [#23339](https://github.com/unslothai/unsloth/pull/23339) · [#23340](https://github.com/unslothai/unsloth/pull/23340) · [#3523](https://github.com/unslothai/unsloth-zoo/pull/3523)–[#3527](https://github.com/unslothai/unsloth-zoo/pull/3527) · [#466](https://github.com/unslothai/notebooks/pull/466) |
+| **[unslothai/unsloth](https://github.com/unslothai/unsloth)**, **[unsloth-zoo](https://github.com/unslothai/unsloth-zoo)** & **[notebooks](https://github.com/unslothai/notebooks)** | FP8 LoRA in-place epilogue, vectorized NVFP4 I/O, MoE Triton routing, GRPO sync guards, DoRA, Studio `gpu_arbiter`/unload, NF4/int8/`bnb_shim`/`rmsnorm`/8-bit optim fixes | [#22466](https://github.com/unslothai/unsloth/pull/22466) · [#22467](https://github.com/unslothai/unsloth/pull/22467) · [#22837](https://github.com/unslothai/unsloth/pull/22837) · [#23339](https://github.com/unslothai/unsloth/pull/23339) · [#23340](https://github.com/unslothai/unsloth/pull/23340) · [#27952](https://github.com/unslothai/unsloth/pull/27952)–[#27956](https://github.com/unslothai/unsloth/pull/27956) · [#3523](https://github.com/unslothai/unsloth-zoo/pull/3523)–[#3526](https://github.com/unslothai/unsloth-zoo/pull/3526) · [#466](https://github.com/unslothai/notebooks/pull/466) |
 | **[huggingface/candle](https://github.com/huggingface/candle)** | Quantized non-contiguous `QMatMul`, cuBLAS padded leading-dimension GEMM, zero-sized CUDA workloads, Metal `QMetalStorage` bug report | [#4227](https://github.com/huggingface/candle/pull/4227) · [#4228](https://github.com/huggingface/candle/pull/4228) · [#4229](https://github.com/huggingface/candle/pull/4229) · [#4230](https://github.com/huggingface/candle/issues/4230) |
 | **[vllm-project/vllm](https://github.com/vllm-project/vllm)** | Mamba CPU `NULL_BLOCK_ID` no-op enforcement, NVFP4 KV-cache layout, SWA block reclamation, PP hybrid KV-cache compaction | [#72771](https://github.com/vllm-project/vllm/pull/72771)–[#72774](https://github.com/vllm-project/vllm/pull/72774) · [#72789](https://github.com/vllm-project/vllm/pull/72789) |
 | **[NVIDIA/cuda-rust](https://github.com/NVIDIA/cuda-rust)** | Capture-safe stream-ordered allocation retirement, primary-context stream pool lifetime, `cuda-oxide` MIR lowering (`memset`, `black_box`, `bool` transmute) | [#1943](https://github.com/NVIDIA/cuda-rust/pull/1943) · [#1945](https://github.com/NVIDIA/cuda-rust/pull/1945) · [#1947](https://github.com/NVIDIA/cuda-rust/pull/1947)–[#1949](https://github.com/NVIDIA/cuda-rust/pull/1949) · [#1944](https://github.com/NVIDIA/cuda-rust/issues/1944) |
 | **[NVIDIA/open-gpu-kernel-modules](https://github.com/NVIDIA/open-gpu-kernel-modules)** | Releasing RM GPU lock in ISR bottom half without HW access when GPU is inaccessible | [#1647](https://github.com/NVIDIA/open-gpu-kernel-modules/pull/1647) |
 | **[triton-lang/triton](https://github.com/triton-lang/triton)** | Membar barrier deferral closer to consumers; backend epilogue `scf.if` scheduling | [#13180](https://github.com/triton-lang/triton/pull/13180) · [#13181](https://github.com/triton-lang/triton/pull/13181) |
-| **[ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)** | Per-device native Vulkan pinned host buffers; async transfer queue race report | [#33923](https://github.com/ggml-org/llama.cpp/pull/33923) · [#34002](https://github.com/ggml-org/llama.cpp/issues/34002) |
+| **[ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)** | Vulkan async transfer queue race report (per-device pinned-buffer PR [#33923](https://github.com/ggml-org/llama.cpp/pull/33923) superseded by [#35935](https://github.com/ggml-org/llama.cpp/pull/35935)) | [#34002](https://github.com/ggml-org/llama.cpp/issues/34002) |
 | **[ollama/ollama](https://github.com/ollama/ollama)** | Scheduler lock contention, plain-text embedding batching, VRAM recovery & discovery refresh | [#20312](https://github.com/ollama/ollama/pull/20312)–[#20317](https://github.com/ollama/ollama/pull/20317) |
 
 ## Selected Projects
